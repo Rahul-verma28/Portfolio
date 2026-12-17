@@ -2,7 +2,8 @@
 // the section components only handle layout.
 
 export const site = {
-  url: "https://rahulverma.dev",
+  // the live domain (Vercel). Canonical URL, sitemap and social tags all use it.
+  url: "https://www.madebyrahul.live",
   name: "Rahul Verma",
   firstName: "Rahul",
   lastName: "Verma",

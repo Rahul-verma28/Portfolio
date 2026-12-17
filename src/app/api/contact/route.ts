@@ -95,7 +95,7 @@ export async function POST(request: NextRequest) {
               <span style="color: #64748b; font-size: 13px;">Full Stack Developer</span>
             </p>
             <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.06);">
-              <p style="margin: 0; color: #64748b; font-size: 12px;">This is an automated response from rahulverma.dev</p>
+              <p style="margin: 0; color: #64748b; font-size: 12px;">This is an automated response from madebyrahul.live</p>
             </div>
           </div>
         </div>

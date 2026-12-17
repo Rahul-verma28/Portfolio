@@ -288,7 +288,8 @@ body::after {
   font-size: clamp(34px, 5.4vw, 88px); line-height: 0.98; letter-spacing: -0.005em;
   max-width: 17em;
 }
-.statement .word { display: inline-block; opacity: 0.14; }
+/* unlit words stay at >= 3:1 contrast (large text) before lighting up on scroll */
+.statement .word { display: inline-block; opacity: 0.38; }
 .spec { margin-top: clamp(96px, 12vw, 180px); display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: start; }
 .spec__title { display: flex; flex-direction: column; gap: 32px; align-items: flex-start; position: sticky; top: 120px; }
 .spec__grid { border-top: 1px solid var(--line); }

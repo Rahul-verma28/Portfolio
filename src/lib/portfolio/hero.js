@@ -84,8 +84,10 @@ const frag = /* glsl */ `
 `;
 
 export function initHero(container, imgSrc, { gsap }) {
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, premultipliedAlpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // phones/tablets: lower resolution and 30 fps keep the main thread free
+  const lowPower = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: lowPower ? 'low-power' : 'default' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, lowPower ? 1.25 : 2));
   renderer.setClearColor(0x000000, 0);
   container.appendChild(renderer.domElement);
 
@@ -160,8 +162,13 @@ export function initHero(container, imgSrc, { gsap }) {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(container);
 
   const clock = new THREE.Clock();
+  const minFrame = lowPower ? 1 / 30 : 0;
+  let lastFrame = -1;
   function tick() {
+    requestAnimationFrame(tick);
     const t = clock.getElapsedTime();
+    if (t - lastFrame < minFrame) return;
+    lastFrame = t;
     uniforms.uTime.value = t;
 
     if (visible) {
@@ -201,7 +208,6 @@ export function initHero(container, imgSrc, { gsap }) {
 
       if (uniforms.uTex.value) renderer.render(scene, camera);
     }
-    requestAnimationFrame(tick);
   }
   tick();
 

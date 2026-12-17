@@ -157,6 +157,7 @@ function initNav() {
     document.body.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
     $('.menu').setAttribute('aria-hidden', String(!open));
+    $('.menu').inert = !open; // keep closed-menu links out of the Tab order
     if (lenis) open ? lenis.stop() : lenis.start();
   };
   burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
@@ -349,6 +350,19 @@ function initHeroParallax() {
 }
 
 /* ---------------------------------------------------------
+   Lazy init: run fn once when el is within ~1 viewport of the screen
+   --------------------------------------------------------- */
+function whenNear(el, fn) {
+  if (!el) return;
+  const run = () => Promise.resolve(fn()).catch((err) => console.warn('3D section unavailable.', err));
+  if (!('IntersectionObserver' in window)) { run(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); run(); }
+  }, { rootMargin: '100% 0px 100% 0px' });
+  io.observe(el);
+}
+
+/* ---------------------------------------------------------
    Boot
    --------------------------------------------------------- */
 async function boot() {
@@ -390,15 +404,15 @@ async function boot() {
   await Promise.race([Promise.all([fontsReady, hero ? hero.ready : Promise.resolve()]), timeout]);
   await loaderIn.then();
 
-  fontsReady.then(async () => {
-    try {
-      const [{ initGarage }, { initMedal }, { initTrack }] = await Promise.all([import('./garage'), import('./medal'), import('./track')]);
-      initGarage($('.js-garage'));
-      initMedal($('.js-medal'));
-      if (document.documentElement.classList.contains('has-track')) initTrack($('.js-track'), trackState);
-      ScrollTrigger.refresh(); // late fonts / canvases can shift section heights
-    } catch (err) {
-      console.warn('3D sections unavailable.', err);
+  // Each 3D scene is downloaded and built only when its section comes within
+  // about a screen of the viewport. Building all of them up front blocked the
+  // main thread for seconds on phones (bad for Core Web Vitals).
+  fontsReady.then(() => {
+    ScrollTrigger.refresh(); // late fonts can shift section heights
+    whenNear($('.garage'), () => import('./garage').then(({ initGarage }) => initGarage($('.js-garage'))));
+    whenNear($('.trophies'), () => import('./medal').then(({ initMedal }) => initMedal($('.js-medal'))));
+    if (document.documentElement.classList.contains('has-track')) {
+      whenNear($('.career'), () => import('./track').then(({ initTrack }) => initTrack($('.js-track'), trackState)));
     }
   });
 

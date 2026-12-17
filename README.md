@@ -2,7 +2,7 @@
 
 Personal portfolio of Rahul Verma, Software Engineer (Next.js · Node.js · TypeScript).
 It has a motorsport theme, Three.js scenes, and GSAP scroll animation.
-Live at [rahulverma.dev](https://rahulverma.dev).
+Live at [www.madebyrahul.live](https://www.madebyrahul.live).
 
 ## Stack
 

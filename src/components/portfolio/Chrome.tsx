@@ -1,5 +1,8 @@
 import { nav, site } from "@/data/portfolio";
 
+// React 18 types do not know `inert` yet; it renders as a plain attribute.
+const inertAttr = { inert: "" } as Record<string, string>;
+
 export function Loader() {
   return (
     <div className="loader" aria-hidden="true">
@@ -46,7 +49,8 @@ export function Nav() {
         <button className="nav__burger" aria-label="Open menu" aria-expanded="false"><span /><span /></button>
       </header>
 
-      <div className="menu" aria-hidden="true">
+      {/* inert until opened, so its links are not keyboard-focusable while hidden */}
+      <div className="menu" aria-hidden="true" {...inertAttr}>
         <div className="menu__bg" />
         <nav className="menu__links" aria-label="Mobile">
           {[...nav, { href: "#contact", label: "Contact" }].map((l, i) => (
