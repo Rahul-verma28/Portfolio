@@ -1,33 +1,28 @@
-"use client";
+import { Cursor, Loader, Nav } from "@/components/portfolio/Chrome";
+import { Hero } from "@/components/portfolio/Hero";
+import { Career, Contact, Footer, Garage, Profile, Season, Stats, Trophies } from "@/components/portfolio/Sections";
+import { PortfolioEngine } from "@/components/portfolio/PortfolioEngine";
 
-import { HeroSection } from "@/components/sections/HeroSection";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { SkillsSection } from "@/components/sections/SkillsSection";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { FooterSection } from "@/components/sections/FooterSection";
-import { FloatingNavbar } from "@/components/ui/FloatingNavbar";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { BackToTop } from "@/components/ui/backToTop";
-import { ParticlesBackground } from "@/components/ui/ParticlesBackground";
-
+// Server component: every section is rendered to static HTML at build time,
+// so search engines get the full content. PortfolioEngine adds the motion.
 export default function Home() {
   return (
     <>
-      <ParticlesBackground />
-      <ScrollProgress />
-      <FloatingNavbar />
+      <Loader />
+      <Cursor />
+      <Nav />
       <main>
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <ContactSection />
+        <Hero />
+        <Profile />
+        <Stats />
+        <Season />
+        <Garage />
+        <Career />
+        <Trophies />
+        <Contact />
       </main>
-      <FooterSection />
-      <BackToTop />
+      <Footer />
+      <PortfolioEngine />
     </>
   );
 }

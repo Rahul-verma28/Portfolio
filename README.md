@@ -1,123 +1,63 @@
-# Rahul Verma - Full Stack Developer Portfolio
+# Rahul Verma — Portfolio
 
-A modern, responsive portfolio website showcasing my expertise as a Full Stack Developer specializing in the MERN stack.
+Personal portfolio of Rahul Verma, Software Engineer (Next.js · Node.js · TypeScript).
+It has a motorsport theme, Three.js scenes, and GSAP scroll animation.
+Live at [rahulverma.dev](https://rahulverma.dev).
 
-## 🚀 About Me
+## Stack
 
-Self-motivated Full Stack Developer from Noida, India with expertise in the MERN stack. Currently enhancing CRM systems as an SDE Intern at Makunai Global while completing my BSc in Computer Science and Engineering from Galgotias University (CGPA: 8.4).
+- **Next.js 14 (App Router)**: the homepage is a server component prerendered
+  to static HTML, so every section's text is in the page source for search engines
+- **Three.js**: WebGL hero portrait (cursor reveal), tech-stack sphere, gold
+  medal on a physics ribbon, and a scroll-driven 3D race track for the career timeline
+- **GSAP + ScrollTrigger** for scroll animation, and **Lenis** for smooth scrolling
+- **next/font**: self-hosted Big Shoulders Display, Inter, JetBrains Mono and
+  Mrs Saint Delafield fonts
 
-## 🛠️ Tech Stack
+## SEO
 
-### Frontend
-- **React.js** - Modern JavaScript library for building user interfaces
-- **Next.js** - React framework with SSR and optimization features
-- **TypeScript** - Typed superset of JavaScript for better development experience
-- **Redux Toolkit** - State management for complex applications
-- **Tailwind CSS** - Utility-first CSS framework for rapid UI development
+- `metadata` in `src/app/layout.tsx` sets the title, description, canonical URL,
+  Open Graph and Twitter tags
+- Person JSON-LD structured data
+- `src/app/opengraph-image.png` and `twitter-image.png` are the social preview cards
+- `sitemap.ts` and `robots.ts` generate `/sitemap.xml` and `/robots.txt`
+- Content is still readable with JavaScript disabled
 
-### Backend
-- **Node.js** - JavaScript runtime for server-side development
-- **Express.js** - Fast, unopinionated web framework for Node.js
-- **RESTful APIs** - Well-structured API design and implementation
-- **NextAuth.js** - Complete authentication solution for Next.js
-- **JWT** - Secure token-based authentication
+## Project structure
 
-### Databases
-- **MongoDB** - NoSQL database for flexible data storage
-- **MySQL** - Relational database for structured data
-
-### Tools & Deployment
-- **Git & GitHub** - Version control and collaboration
-- **Docker** - Containerization for consistent deployments
-- **AWS EC2** - Cloud hosting and deployment
-- **Vercel** - Frontend deployment platform
-- **Webpack** - Module bundler and build optimization
-
-## 🎯 Key Projects
-
-### Cartify Shop - E-Commerce Platform
-- **Tech Stack**: Next.js 14, TypeScript, Redux Toolkit, MongoDB
-- **Features**: Complete e-commerce solution with user authentication, admin dashboard, real-time order management
-- **Achievements**: JWT/OAuth security with 95% unauthorized access reduction, AWS EC2 deployment with Docker
-
-### FlowChat - Real-time Messaging Platform
-- **Tech Stack**: MERN Stack, Socket.io
-- **Features**: End-to-end message encryption, real-time communication
-- **Achievements**: 500+ daily active users, 90% unauthorized access reduction with JWT auth
-
-### Dental Speciality Centre - Clinic Website
-- **Tech Stack**: Next.js, MongoDB, Nodemailer
-- **Features**: Online appointment booking, email confirmation integration
-- **Achievements**: SSR implementation with Framer Motion animations
-
-## 💼 Professional Experience
-
-### SDE Intern | Makunai Global (April 2025 - Present)
-- Built scalable CRM modules with Next.js/Tailwind (45% UI responsiveness improvement)
-- REST API integration and user authentication implementation
-- Redux Toolkit optimization (30% re-render reduction)
-- Agile development with Git/GitHub
-
-### Frontend Developer Intern | BSides Dehradun (Jan 2024 - Apr 2024)
-- Conference website development (40% faster page loads)
-- Responsive UI components (35% mobile engagement increase)
-- Webpack optimization (30% bundle size reduction)
-
-## 🎓 Education
-
-**BSc Computer Science and Engineering**  
-Galgotias University (2022-2025)  
-CGPA: 8.4/10.0
-
-## 🏆 Certifications & Achievements
-
-- **J.P. Morgan Software Engineering Job Simulation** (July 2024)
-- **Accenture North America Development & Advanced Engineering Job Simulation** (May-July 2024)
-- **Smart India Hackathon 2024 Participant** - E-Learning solution
-- **GitHub Campus Expert** - Open-source contributions
-
-## 🌟 Services Offered
-
-### Full Stack Development
-End-to-end web application development using MERN stack with modern best practices and scalable architecture.
-
-### Frontend Development
-Modern React.js applications with Next.js, TypeScript, and responsive design using Tailwind CSS.
-
-### Backend Development
-Robust Node.js APIs with Express.js, database integration, and secure authentication systems.
-
-## 📫 Contact Information
-
-- **Email**: rahulverma281202@gmail.com
-- **Location**: Noida, India
-- **LinkedIn**: [linkedin.com/in/rahul-verma-09227a263](https://www.linkedin.com/in/rahul-verma-09227a263/)
-- **GitHub**: [github.com/Rahul-verma28](https://github.com/Rahul-verma28)
-
-## 🚀 Getting Started
-
-This portfolio is built with Next.js and deployed on Vercel. To run locally:
-
-```bash
-# Clone the repository
-git clone https://github.com/Rahul-verma28/portfolio
-
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
+```
+src/
+  app/
+    layout.tsx           fonts, metadata, JSON-LD
+    page.tsx             homepage (server component)
+    globals.css          all styles
+    not-found.tsx        404 page
+    api/contact/         contact email API (nodemailer)
+  components/portfolio/
+    Chrome.tsx           loader, cursor, nav, mobile menu
+    Hero.tsx             hero + marquee
+    Sections.tsx         profile, stats, season, garage, career, trophies, contact, footer
+    PortfolioEngine.tsx  client component that boots the animation layer
+  data/portfolio.ts      ALL text content: edit this to update the site
+  lib/portfolio/         animation engine (client only, loaded after hydration)
+    main.js              GSAP / Lenis / cursor / scroll effects
+    hero.js              WebGL portrait shader
+    garage.js            3D tech sphere   (edit the TECH list here)
+    medal.js             3D medal         (engraving text here)
+    track.js             3D race track    (car decals and trackside boards here)
 ```
 
-## 📄 Resume
+## Develop
 
-Download my complete resume: [Resume.pdf](./public/Resume.pdf)
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+```
 
----
+Deploy on Vercel with the default Next.js settings.
 
-**Status**: Available for new opportunities and collaborations
+## Credits
 
-© 2025 Rahul Verma - All rights reserved
+Design and animation engine are adapted from Akshay Kumar's portfolio
+(github.com/Akshay3611/Portfolio).
